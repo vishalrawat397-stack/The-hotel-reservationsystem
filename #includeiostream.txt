@@ -1,0 +1,83 @@
+#include<iostream>
+#include<fstream>
+using namespace std;
+
+class Hotel
+{
+    private:
+    string name, date;
+    int room, days, bill;
+
+    public:
+
+    // Constructor
+    Hotel(string n, int r, int d, string dt)
+    {
+        name = n;
+        room = r;
+        days = d;
+        date = dt;
+
+        bill = days * 1000;
+    }
+
+    // Display Function
+    void show()
+    {
+        cout << "\n----- Customer Details -----" << endl;
+        cout << "Name : " << name << endl;
+        cout << "Room Number : " << room << endl;
+        cout << "Days : " << days << endl;
+        cout << "Booking Date : " << date << endl;
+        cout << "Total Bill : " << bill << endl;
+    }
+
+    // File Handling
+    void save()
+    {
+        ofstream file("hotel.txt", ios::app);
+
+        file << "Name : " << name << endl;
+        file << "Room Number : " << room << endl;
+        file << "Days : " << days << endl;
+        file << "Booking Date : " << date << endl;
+        file << "Total Bill : " << bill << endl;
+        file << "--------------------------" << endl;
+
+        file.close();
+
+        cout << "\nData Saved Successfully" << endl;
+    }
+};
+
+int main()
+{
+    string name, date;
+    int room, days;
+
+    cout << "===== Hotel Reservation System =====" << endl;
+
+    // Full Name Input
+    cout << "Enter Customer Full Name : ";
+    getline(cin, name);
+
+    cout << "Enter Room Number : ";
+    cin >> room;
+
+    cout << "Enter Number of Days : ";
+    cin >> days;
+
+    cin.ignore();
+
+    cout << "Enter Booking Date : ";
+    getline(cin, date);
+
+    // Object Creation
+    Hotel h1(name, room, days, date);
+
+    h1.show();
+
+    h1.save();
+
+    return 0;
+}
